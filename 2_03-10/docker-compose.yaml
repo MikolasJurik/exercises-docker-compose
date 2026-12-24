@@ -4,8 +4,16 @@ services:
     ports:
         - "5001:5001"
   backend:
+    environment:    
+        REDIS_HOST: redis
+    depends_on:
+        - redis
+    restart: unless-stopped
     image: mikolasjurik/backend_frontend:backend
     ports:
         - "8080:8080"
+  redis:
+    image: redis
+    restart: unless-stopped
 
 
