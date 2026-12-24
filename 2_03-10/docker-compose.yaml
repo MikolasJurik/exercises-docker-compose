@@ -1,0 +1,11 @@
+services:
+  frontend:
+    image: mikolasjurik/backend_frontend:frontend
+    ports:
+        - "5001:5001"
+  backend:
+    image: mikolasjurik/backend_frontend:backend
+    ports:
+        - "8080:8080"
+
+
