@@ -4,10 +4,11 @@ services:
     expose:
         - "5001"
   backend:
-    environment:    
+    environment:
         REDIS_HOST: redis
         POSTGRES_HOST: db
         POSTGRES_PASSWORD: example
+        REQUEST_ORIGIN: http://localhost:8000
     depends_on:
         - redis
         - db
