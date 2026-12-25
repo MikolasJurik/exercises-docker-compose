@@ -6,8 +6,11 @@ services:
   backend:
     environment:    
         REDIS_HOST: redis
+        POSTGRES_HOST: db
+        POSTGRES_PASSWORD: example
     depends_on:
         - redis
+        - db
     restart: unless-stopped
     image: mikolasjurik/backend_frontend:backend
     ports:
@@ -15,5 +18,11 @@ services:
   redis:
     image: redis
     restart: unless-stopped
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+        POSTGRES_PASSWORD: example
+    container_name: db_db
 
 
