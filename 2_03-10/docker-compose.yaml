@@ -1,8 +1,8 @@
 services:
   frontend:
     image: mikolasjurik/backend_frontend:frontend
-    ports:
-        - "5001:5001"
+    expose:
+        - "5001"
   backend:
     environment:    
         REDIS_HOST: redis
@@ -13,8 +13,8 @@ services:
         - db
     restart: unless-stopped
     image: mikolasjurik/backend_frontend:backend
-    ports:
-        - "8080:8080"
+    expose:
+        - "8080"
   redis:
     image: redis
     restart: unless-stopped
@@ -26,6 +26,14 @@ services:
     container_name: db_db
     volumes:
         - ./database:/var/lib/postgresql
-
+  nginx:
+    image: nginx
+    ports:
+    - 8000:80
+    volumes:
+        - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+        - frontend
+        - backend
 
 
