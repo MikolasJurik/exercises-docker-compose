@@ -24,5 +24,8 @@ services:
     environment:
         POSTGRES_PASSWORD: example
     container_name: db_db
+    volumes:
+        - ./database:/var/lib/postgresql
+
 
 
